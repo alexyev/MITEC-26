@@ -1085,3 +1085,17 @@ The moment the robot connects to a different edge radio is the visual focus of t
   The row stays one line, so the card still fits beside the legend at 1280 x 720 (D72).
   "Your turn" keeps "Rerouted in" and the extra hops on C8-2's route.
 - **Hover cards.** The robot's card says when its radio is silent and that it is holding data, and adds its queue and, after the handover, "C8-2 to C8-3"; the radio it sends through gets a "Serves" row.
+
+## D180 - The link preview image (link preview round, captain's request)
+
+A shared link to the site now shows a preview image, a frame from the 3D view, with the site's title and a one-sentence description.
+
+- **The tags.** `index.html` has a meta description, Open Graph tags (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` with its type, size and alt text) and a `summary_large_image` Twitter card, all pointing at `https://mitec.alexanderyevchenko.com/`.
+- **The image.** `public/og-image.jpg`, 1200 x 630, about 120 KB, so chat apps show it; no text or logo on it, since the card shows the title and description beside it.
+- **The frame.** Three P3 units side by side with their trackers, the four-beam corner radio of C4-3 at the center of the frame on the nearest unit's corner, its beams in green, the desert and the sky behind.
+- **How it was captured, to redo it.**
+  The dev server in Chrome with the viewport emulated at 1200 x 630 and device pixel ratio 2 (so the canvas renders 2400 x 1260, the view's `maxPixelRatio`).
+  Skip the tour, open Build & failure, step to the end of the walkthrough with Next step, then Take me there and wait for the landing.
+  In the console, hide every piece of UI with a style of `body * { visibility: hidden } canvas.scene3d-canvas { visibility: visible }`.
+  Set the camera on the view's `CornerView` (the `viewRef` of `SiteView3D`, reached through the React fiber of `.scene3d`): `release()`, then `setPose` with the target at its `antenna`, distance 17 m, azimuth 115 degrees and elevation 10 degrees.
+  Take a screenshot and downscale it to 1200 x 630 with a Lanczos filter, as a progressive JPEG at quality 86 with the metadata stripped.
